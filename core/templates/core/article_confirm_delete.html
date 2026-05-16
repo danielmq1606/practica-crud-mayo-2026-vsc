@@ -1,0 +1,21 @@
+{% extends "core/base.html" %}
+
+{% block content %}
+<section class="form-shell">
+    <header class="form-header">
+        <p class="eyebrow">Eliminar artículo</p>
+        <h2>¿Seguro que deseas eliminar este artículo?</h2>
+    </header>
+    <article class="article-review">
+        <h3>{{ object.title }}</h3>
+        <p>Publicado por {{ object.author.username }} el {{ object.created_at|date:"d M Y" }}</p>
+    </article>
+    <form method="post">
+        {% csrf_token %}
+        <div class="button-group">
+            <button class="button-danger" type="submit">Sí, eliminar</button>
+            <a class="button-secondary" href="{% url 'home' %}">Cancelar</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

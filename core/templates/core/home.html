@@ -1,0 +1,34 @@
+{% extends "core/base.html" %}
+
+{% block content %}
+<section class="intro-panel">
+    <div class="intro-copy">
+        <p class="eyebrow">Últimas noticias</p>
+        <h2>Actualidad, análisis y reportajes recientes</h2>
+        <p>Explora los artículos más recientes escritos por nuestros colaboradores. Haz clic en el autor para conocer su trayectoria.</p>
+    </div>
+</section>
+
+<section class="article-feed">
+    {% for article in articles %}
+        <article class="article-card">
+            <div class="article-meta">
+                <span>{{ article.created_at|date:"d M Y" }}</span>
+                <a class="author-link" href="{% url 'profile_public' article.author.username %}">{{ article.author.username }}</a>
+            </div>
+            <h3><a href="{% url 'article_detail' article.pk %}">{{ article.title }}</a></h3>
+            <p>{{ article.content|truncatechars:180 }}</p>
+            <div class="article-actions">
+                {% if user.is_authenticated and article.author == user %}
+                    <a class="small-link" href="{% url 'article_update' article.pk %}">Editar</a>
+                    <a class="small-link" href="{% url 'article_delete' article.pk %}">Eliminar</a>
+                {% endif %}
+            </div>
+        </article>
+    {% empty %}
+        <article class="article-card">
+            <p>No hay artículos publicados aún. Sé el primero en <a href="{% url 'article_create' %}">crear uno</a>.</p>
+        </article>
+    {% endfor %}
+</section>
+{% endblock %}

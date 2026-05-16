@@ -1,0 +1,52 @@
+{% extends "core/base.html" %}
+
+{% block content %}
+<section class="form-shell">
+    <header class="form-header">
+        <p class="eyebrow">Registro</p>
+        <h2>Crea una cuenta para publicar tus reportajes</h2>
+    </header>
+    <form method="post" novalidate>
+        {% csrf_token %}
+        <div class="form-grid">
+            {{ form.non_field_errors }}
+            <label>
+                {{ form.username.label_tag }}
+                {{ form.username }}
+                {{ form.username.errors }}
+            </label>
+            <label>
+                {{ form.email.label_tag }}
+                {{ form.email }}
+                {{ form.email.errors }}
+            </label>
+            <label>
+                {{ form.avatar_url.label_tag }}
+                {{ form.avatar_url }}
+                {{ form.avatar_url.errors }}
+            </label>
+            <label>
+                {{ form.website_url.label_tag }}
+                {{ form.website_url }}
+                {{ form.website_url.errors }}
+            </label>
+            <label class="full-width">
+                {{ form.about_me.label_tag }}
+                {{ form.about_me }}
+                {{ form.about_me.errors }}
+            </label>
+            <label>
+                {{ form.password1.label_tag }}
+                {{ form.password1 }}
+                {{ form.password1.errors }}
+            </label>
+            <label>
+                {{ form.password2.label_tag }}
+                {{ form.password2 }}
+                {{ form.password2.errors }}
+            </label>
+        </div>
+        <button class="button-primary" type="submit">Registrarse</button>
+    </form>
+</section>
+{% endblock %}

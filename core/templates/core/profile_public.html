@@ -1,0 +1,45 @@
+{% extends "core/base.html" %}
+
+{% block content %}
+<section class="profile-hero">
+    <div class="profile-card">
+        <div class="avatar-shell">
+            {% if profile_user.avatar_url %}
+                <img src="{{ profile_user.avatar_url }}"
+                     alt="Avatar de {{ profile_user.username }}"
+                     loading="lazy"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+                <div class="avatar-placeholder" style="display:none">{{ profile_user.username|slice:":1"|upper }}</div>
+            {% else %}
+                <div class="avatar-placeholder">{{ profile_user.username|slice:":1"|upper }}</div>
+            {% endif %}
+        </div>
+        <div class="profile-copy">
+            <h2>{{ profile_user.username }}</h2>
+            <p class="profile-about">{{ profile_user.about_me|default:"Este autor aún no ha completado su biografía." }}</p>
+            {% if profile_user.website_url %}
+                <a class="profile-link" href="{{ profile_user.website_url }}" target="_blank" rel="noopener">{{ profile_user.website_url }}</a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<section class="article-feed">
+    <header class="section-heading">
+        <h3>Artículos de {{ profile_user.username }}</h3>
+    </header>
+    {% for article in articles %}
+        <article class="article-card">
+            <div class="article-meta">
+                <span>{{ article.created_at|date:"d M Y" }}</span>
+            </div>
+            <h3><a href="{% url 'article_detail' article.pk %}">{{ article.title }}</a></h3>
+            <p>{{ article.content|truncatechars:160 }}</p>
+        </article>
+    {% empty %}
+        <article class="article-card">
+            <p>Este autor no ha publicado artículos aún.</p>
+        </article>
+    {% endfor %}
+</section>
+{% endblock %}

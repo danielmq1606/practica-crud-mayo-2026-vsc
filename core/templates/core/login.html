@@ -1,0 +1,27 @@
+{% extends "core/base.html" %}
+
+{% block content %}
+<section class="form-shell">
+    <header class="form-header">
+        <p class="eyebrow">Bienvenido de nuevo</p>
+        <h2>Inicia sesión en El periódico de Lechería</h2>
+    </header>
+    <form method="post" novalidate>
+        {% csrf_token %}
+        <div class="form-grid">
+            {{ form.non_field_errors }}
+            <label>
+                {{ form.username.label_tag }}
+                {{ form.username }}
+                {{ form.username.errors }}
+            </label>
+            <label>
+                {{ form.password.label_tag }}
+                {{ form.password }}
+                {{ form.password.errors }}
+            </label>
+        </div>
+        <button class="button-primary" type="submit">Ingresar</button>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El periódico de Lechería</title>
+    <link rel="stylesheet" href="{% static 'core/css/styles.css' %}">
+    <script src="{% static 'core/js/main.js' %}" defer></script>
+</head>
+<body>
+    <div class="page-shell">
+        <header class="masthead">
+            <div class="logo-banner">
+                <p class="edition">Edición digital · El periódico de Lechería</p>
+                <h1>El periódico de Lechería</h1>
+            </div>
+            <nav class="main-nav">
+                <a href="{% url 'home' %}">Inicio</a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'article_create' %}">Publicar</a>
+                    <a href="{% url 'profile_public' user.username %}">Mi perfil</a>
+                    <a href="{% url 'profile_edit' %}">Editar perfil</a>
+                    <form class="logout-form" method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="logout-button">Cerrar sesión</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}">Iniciar sesión</a>
+                    <a href="{% url 'signup' %}">Registro</a>
+                {% endif %}
+            </nav>
+        </header>
+
+        {% if messages %}
+            <section class="alerts" aria-live="polite">
+                {% for message in messages %}
+                    <article class="alert alert-{{ message.tags }}">
+                        <p>{{ message }}</p>
+                        <button class="alert-close" type="button" aria-label="Cerrar alerta">×</button>
+                    </article>
+                {% endfor %}
+            </section>
+        {% endif %}
+
+        <main class="content-area">
+            {% block content %}{% endblock %}
+        </main>
+
+        <footer class="site-footer">
+            <p>© {{ now|date:"Y" }} El periódico de Lechería · Reportajes, opinión y actualidad con estilo impreso.</p>
+        </footer>
+    </div>
+</body>
+</html>

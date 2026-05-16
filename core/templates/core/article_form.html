@@ -1,0 +1,27 @@
+{% extends "core/base.html" %}
+
+{% block content %}
+<section class="form-shell">
+    <header class="form-header">
+        <p class="eyebrow">{% if object %}Edición de artículo{% else %}Nuevo artículo{% endif %}</p>
+        <h2>{% if object %}Actualiza tu reportaje{% else %}Publica tu artículo{% endif %}</h2>
+    </header>
+    <form method="post" novalidate>
+        {% csrf_token %}
+        <div class="form-grid">
+            {{ form.non_field_errors }}
+            <label class="full-width">
+                {{ form.title.label_tag }}
+                {{ form.title }}
+                {{ form.title.errors }}
+            </label>
+            <label class="full-width">
+                {{ form.content.label_tag }}
+                {{ form.content }}
+                {{ form.content.errors }}
+            </label>
+        </div>
+        <button class="button-primary" type="submit">{% if object %}Guardar cambios{% else %}Publicar artículo{% endif %}</button>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "core/base.html" %}
+
+{% block content %}
+<section class="article-detail">
+    <header class="article-meta">
+        <span>{{ article.created_at|date:"d M Y" }}</span>
+        <a class="author-link" href="{% url 'profile_public' article.author.username %}">{{ article.author.username }}</a>
+    </header>
+    <h2>{{ article.title }}</h2>
+    <div class="article-body">
+        <p>{{ article.content|linebreaks }}</p>
+    </div>
+    <div class="article-actions">
+        {% if user.is_authenticated and article.author == user %}
+            <a class="small-link" href="{% url 'article_update' article.pk %}">Editar</a>
+            <a class="small-link" href="{% url 'article_delete' article.pk %}">Eliminar</a>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

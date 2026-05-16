@@ -1,0 +1,32 @@
+{% extends "core/base.html" %}
+
+{% block content %}
+<section class="form-shell">
+    <header class="form-header">
+        <p class="eyebrow">Editar perfil</p>
+        <h2>Actualiza tu información pública</h2>
+    </header>
+    <form method="post" novalidate>
+        {% csrf_token %}
+        <div class="form-grid">
+            {{ form.non_field_errors }}
+            <label>
+                {{ form.avatar_url.label_tag }}
+                {{ form.avatar_url }}
+                {{ form.avatar_url.errors }}
+            </label>
+            <label>
+                {{ form.website_url.label_tag }}
+                {{ form.website_url }}
+                {{ form.website_url.errors }}
+            </label>
+            <label class="full-width">
+                {{ form.about_me.label_tag }}
+                {{ form.about_me }}
+                {{ form.about_me.errors }}
+            </label>
+        </div>
+        <button class="button-primary" type="submit">Guardar perfil</button>
+    </form>
+</section>
+{% endblock %}
